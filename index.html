@@ -149,8 +149,7 @@ body.show-main #musicBtn{opacity:1}
   <div class="feedback">
     <h2>💬 Did You Like My Surprise?</h2>
     <p>Your feedback will make Nakul very happy</p>
-    <form id="fbForm" name="feedback" method="POST" data-netlify="true">
-      <input type="hidden" name="form-name" value="feedback">
+    <form id="fbForm">
       <input type="hidden" name="rating" id="ratingInput" value="">
       <div class="rateRow">
         <button type="button" class="rate" data-v="Bad"><b>😞</b>Bad</button>
@@ -284,17 +283,29 @@ document.querySelectorAll('.rate').forEach(b=>{
     b.classList.add('sel');ratingInput.value=b.dataset.v;
   };
 });
-document.getElementById('fbForm').addEventListener('submit',e=>{
+document.getElementById('fbForm').addEventListener('submit',async e=>{
   e.preventDefault();
   if(!ratingInput.value){alert('Please select Bad, Average, Good or Loved It 😊');return;}
-  const data=new URLSearchParams(new FormData(e.target)).toString();
-  fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data})
-    .catch(()=>{})
-    .finally(()=>{
-      e.target.style.display='none';
-      document.getElementById('fbThanks').style.display='block';
-      for(let i=0;i<5;i++)setTimeout(()=>boom(Math.random()*W,Math.random()*H*0.5+60),i*150);
+  const sendBtn=document.getElementById('sendBtn');
+  sendBtn.textContent='Sending...';sendBtn.disabled=true;
+  const fd=new FormData(e.target);
+  try{
+    await fetch('https://api.web3forms.com/submit',{
+      method:'POST',
+      headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({
+        access_key:'fa40d321-8abe-4f4c-a958-b675b05f381d',
+        subject:'New Year Page Feedback 🎆',
+        from_name:'Happy New Year 2027 Page',
+        rating:fd.get('rating'),
+        visitor:fd.get('visitor')||'(no name)',
+        message:fd.get('message')||'(no message)'
+      })
     });
+  }catch(err){}
+  e.target.style.display='none';
+  document.getElementById('fbThanks').style.display='block';
+  for(let i=0;i<5;i++)setTimeout(()=>boom(Math.random()*W,Math.random()*H*0.5+60),i*150);
 });
 </script>
 </body>
