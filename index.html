@@ -107,7 +107,7 @@ body.show-main #musicBtn{opacity:1}
 
 <div class="screen start" id="s0">
   <div class="icon">🎁</div>
-  <h1 id="startTitle">NAKUL Sent You<br>a Surprise!</h1>
+  <h1>NAKUL Sent You<br>a Surprise!</h1>
   <div id="tapHint">👆 Tap to Open</div>
 </div>
 
@@ -138,7 +138,7 @@ body.show-main #musicBtn{opacity:1}
 
 <main id="main">
   <div class="big2027">2027</div>
-  <p class="dear" id="dear">💌 Dear Family and Friends, this wish is for you</p>
+  <p class="dear">💌 Dear Family and Friends, this wish is for you</p>
   <br>
   <h1 class="title" id="finalTitle">HAPPY NEW YEAR 2027</h1>
   <div class="stars">✨🎆✨</div>
@@ -180,12 +180,6 @@ body.show-main #musicBtn{opacity:1}
 </main>
 
 <script>
-const name=new URLSearchParams(location.search).get('name');
-if(name){
-  document.getElementById('dear').textContent='💌 Dear '+name+', this wish is for you';
-  document.getElementById('startTitle').innerHTML=name+', NAKUL Sent You<br>a Surprise!';
-}
-
 const words=['Happiness 😊','Health 💪','Success 🏆','Peace 🕊️','Prosperity 💰','Love ❤️'];
 let wi=0;const rot=document.getElementById('rot');
 setInterval(()=>{rot.style.opacity=0;setTimeout(()=>{wi=(wi+1)%words.length;rot.textContent=words[wi];rot.style.opacity=1},400)},2400);
@@ -230,7 +224,6 @@ addEventListener('click',e=>{if(started)boom(e.clientX,e.clientY)});
 })();
 
 const music=document.getElementById('music'),btn=document.getElementById('musicBtn');
-let musicAllowed=false;
 
 const bigTitle=document.getElementById('bigTitle');
 'HAPPY NEW YEAR 2027'.split('').forEach(ch=>{
@@ -262,7 +255,6 @@ function startShow(){
 
   setTimeout(()=>{
     s2.classList.add('hidden');s3.classList.remove('hidden');
-    musicAllowed=true;
     music.currentTime=0;
     music.muted=false;
     music.play().catch(()=>{});
