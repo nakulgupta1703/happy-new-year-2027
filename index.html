@@ -39,9 +39,10 @@ body.show-main:before{opacity:1}
 #titleIntro{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .8s ease}
 #titleIntro.show{opacity:1}
 #bigTitle{font-family:'Playfair Display',serif;font-weight:900;font-size:11.5vw;white-space:nowrap;line-height:1.25;transform-origin:center center;transition:transform 1.9s cubic-bezier(.22,1,.36,1);will-change:transform}
-#bigTitle span{display:inline-block;opacity:0;transform:translateY(34px) scale(1.7) rotate(-6deg);filter:blur(8px);background:linear-gradient(180deg,#fff8d6,#ffd700 55%,#ff9d00);-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .55s ease,transform .55s cubic-bezier(.2,1.4,.4,1),filter .55s ease}
-#bigTitle span.in{opacity:1;transform:none;filter:blur(0) drop-shadow(0 0 14px rgba(255,200,0,.75))}
-#titleSub{font-size:17px;letter-spacing:4px;color:#ffe9a8;margin-top:14px;opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
+#bigTitle span{display:inline-block;opacity:0;transform:translateY(34px) scale(1.7) rotate(-6deg);filter:blur(8px);background:linear-gradient(180deg,#ffffff,#fff3b0 30%,#ffd700 55%,#ff9d00 80%,#fff3b0);background-size:100% 220%;-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .55s ease,transform .55s cubic-bezier(.2,1.4,.4,1),filter .55s ease}
+#bigTitle span.in{opacity:1;transform:none;filter:blur(0) drop-shadow(0 0 6px rgba(255,240,180,1)) drop-shadow(0 0 18px rgba(255,200,0,.95)) drop-shadow(0 0 42px rgba(255,140,0,.8));animation:shineMove 2.2s ease-in-out infinite alternate}
+@keyframes shineMove{from{background-position:50% 0%}to{background-position:50% 100%}}
+#titleSub{font-size:17px;letter-spacing:4px;color:#ffe9a8;margin-top:14px;opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease;text-shadow:0 0 16px rgba(255,200,0,.9)}
 #titleSub.in{opacity:1;transform:none}
 #titleIntro.flying #titleSub{opacity:0}
 .lights{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-around;font-size:18px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 1.4s ease .3s,visibility 1.4s}
@@ -53,8 +54,12 @@ body.show-main .lights{opacity:1;visibility:visible}
 #main.visible{opacity:1}
 .big2027{position:absolute;top:26px;left:0;right:0;font-family:'Playfair Display',serif;font-size:34vw;font-weight:900;color:rgba(255,215,0,.09);z-index:-1;letter-spacing:4px;line-height:1}
 .dear{display:inline-block;font-size:15px;line-height:1.5;color:#ffe9a8;background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.45);padding:8px 16px;border-radius:50px}
-h1.title{display:inline-block;font-family:'Playfair Display',serif;font-weight:900;font-size:8.2vw;white-space:nowrap;line-height:1.25;margin:16px 0 4px;opacity:0;background:linear-gradient(180deg,#fff8d6,#ffd700 55%,#ff9d00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(255,200,0,.6))}
-h1.title.landed{opacity:1}
+h1.title{display:inline-block;font-family:'Playfair Display',serif;font-weight:900;font-size:8.2vw;white-space:nowrap;line-height:1.25;margin:16px 0 4px;opacity:0;background:linear-gradient(180deg,#ffffff,#fff3b0 30%,#ffd700 55%,#ff9d00 80%,#fff3b0);background-size:100% 220%;-webkit-background-clip:text;background-clip:text;color:transparent}
+h1.title.landed{opacity:1;animation:shineMove 2.2s ease-in-out infinite alternate,glowPulse 1.6s ease-in-out infinite alternate}
+@keyframes glowPulse{
+  from{filter:drop-shadow(0 0 6px rgba(255,240,180,.95)) drop-shadow(0 0 18px rgba(255,200,0,.85)) drop-shadow(0 0 38px rgba(255,140,0,.65))}
+  to{filter:drop-shadow(0 0 10px rgba(255,255,220,1)) drop-shadow(0 0 30px rgba(255,215,0,1)) drop-shadow(0 0 65px rgba(255,150,0,.95))}
+}
 .stars{font-size:20px;letter-spacing:8px}
 .rot{font-size:27px;font-style:italic;font-weight:600;color:#ff7ad9;min-height:40px;margin-top:6px;text-shadow:0 0 18px rgba(255,80,190,.7);transition:opacity .4s}
 .from{font-size:17px;line-height:1.6;margin:6px 0 22px}
@@ -204,14 +209,14 @@ function size(){W=c.width=innerWidth;H=c.height=innerHeight}size();addEventListe
 const cols=['#ffd700','#ff4da6','#00e5ff','#7CFC00','#b388ff','#ff7043','#ffffff'];
 function boom(px,py){
   const col=cols[Math.floor(Math.random()*cols.length)];
-  for(let i=0;i<90;i++){
+  for(let i=0;i<50;i++){
     const a=Math.random()*Math.PI*2,s=Math.random()*5.6+1.4;
     parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,col});
   }
 }
 function startFireworks(){
   if(started)return;started=true;
-  setInterval(()=>{boom(Math.random()*W,Math.random()*H*0.5+40);boom(Math.random()*W,Math.random()*H*0.5+40)},450);
+  setInterval(()=>{boom(Math.random()*W,Math.random()*H*0.5+40)},950);
 }
 addEventListener('click',e=>{if(started)boom(e.clientX,e.clientY)});
 (function loop(){
@@ -259,7 +264,7 @@ function startShow(){
     music.muted=false;
     music.play().catch(()=>{});
     startFireworks();
-    for(let i=0;i<5;i++)setTimeout(()=>boom(Math.random()*W,Math.random()*H*0.45+60),i*180);
+    for(let i=0;i<3;i++)setTimeout(()=>boom(Math.random()*W,Math.random()*H*0.45+60),i*220);
   },6000);
 
   setTimeout(()=>{
@@ -269,7 +274,7 @@ function startShow(){
     letters.forEach((sp,i)=>setTimeout(()=>sp.classList.add('in'),350+i*110));
     const done=350+letters.length*110;
     setTimeout(()=>{sub.classList.add('in');
-      for(let i=0;i<6;i++)setTimeout(()=>boom(Math.random()*W,Math.random()*H*0.5+50),i*140);
+      for(let i=0;i<3;i++)setTimeout(()=>boom(Math.random()*W,Math.random()*H*0.5+50),i*200);
     },done+250);
   },9000);
 
@@ -293,7 +298,7 @@ function startShow(){
         setTimeout(()=>intro.style.display='none',320);
       },1950);
     }));
-    for(let i=0;i<8;i++)setTimeout(()=>boom(Math.random()*W,Math.random()*H*0.55+50),i*170);
+    for(let i=0;i<4;i++)setTimeout(()=>boom(Math.random()*W,Math.random()*H*0.55+50),i*220);
   },13200);
 }
 
@@ -329,7 +334,7 @@ document.getElementById('fbForm').addEventListener('submit',async e=>{
   }catch(err){}
   e.target.style.display='none';
   document.getElementById('fbThanks').style.display='block';
-  for(let i=0;i<5;i++)setTimeout(()=>boom(Math.random()*W,Math.random()*H*0.5+60),i*150);
+  for(let i=0;i<3;i++)setTimeout(()=>boom(Math.random()*W,Math.random()*H*0.5+60),i*200);
 });
 </script>
 </body>
