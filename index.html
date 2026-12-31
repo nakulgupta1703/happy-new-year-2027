@@ -42,7 +42,7 @@ body.show-main:before{opacity:1}
 #bigTitle span{display:inline-block;opacity:0;transform:translateY(30px) scale(1.5);background:linear-gradient(180deg,#ffffff,#fff3b0 30%,#ffd700 55%,#ff9d00 80%,#fff3b0);-webkit-background-clip:text;background-clip:text;color:transparent;transition:opacity .45s ease,transform .45s cubic-bezier(.2,1.4,.4,1);will-change:transform,opacity}
 #bigTitle span.in{opacity:1;transform:none}
 @keyframes shineMove{from{background-position:50% 0%}to{background-position:50% 100%}}
-#titleSub{font-size:17px;letter-spacing:4px;color:#ffe9a8;margin-top:14px;opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease;text-shadow:0 0 16px rgba(255,200,0,.9)}
+#titleSub{font-size:15px;letter-spacing:3px;color:#ffe9a8;margin-top:14px;opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease;text-shadow:0 0 16px rgba(255,200,0,.9);white-space:nowrap}
 #titleSub.in{opacity:1;transform:none}
 #titleIntro.flying #titleSub{opacity:0}
 .lights{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-around;font-size:18px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 1.4s ease .3s,visibility 1.4s}
@@ -59,16 +59,16 @@ h1.title.landed{opacity:1;animation:shineMove 2.4s ease-in-out infinite alternat
 .stars{font-size:20px;letter-spacing:8px}
 .rot{font-size:27px;font-style:italic;font-weight:600;color:#ff7ad9;min-height:40px;margin-top:6px;text-shadow:0 0 18px rgba(255,80,190,.7);transition:opacity .4s}
 .from{font-size:17px;line-height:1.6;margin:6px 0 22px}
-.msg{font-size:17px;line-height:1.8;font-style:italic;margin:0 auto 24px;background:rgba(30,25,70,.75);border:1px solid rgba(255,215,0,.45);border-radius:22px;padding:22px 18px}
+.msg{font-size:17px;line-height:1.8;font-style:italic;margin:0 auto 24px;background:rgba(30,25,70,.75);border:1px solid rgba(255,215,0,.45);border-radius:22px;padding:22px 18px;text-align:justify;text-justify:inter-word}
 .cards{display:flex;flex-direction:column;gap:16px;margin-bottom:24px}
 .card{position:relative;background:rgba(35,30,80,.75);border:1px solid rgba(255,215,0,.5);border-radius:22px;padding:24px 18px;overflow:hidden}
 .card:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#ffd700,#ff4da6,#00e5ff)}
 .card .emo{font-size:46px}
 .card h2{font-family:'Playfair Display',serif;font-size:26px;color:#ffd700;margin:10px 0}
-.card p{font-size:16px;line-height:1.7}
-.aware{background:rgba(90,10,10,.8);border:1px solid #ff6666;border-radius:22px;padding:22px 18px;margin-bottom:24px;text-align:left}
+.card p{font-size:16px;line-height:1.7;text-align:justify;text-justify:inter-word}
+.aware{background:rgba(90,10,10,.8);border:1px solid #ff6666;border-radius:22px;padding:22px 18px;margin-bottom:24px}
 .aware h2{text-align:center;color:#ffc2c2;font-size:24px;margin-bottom:11px;line-height:1.35}
-.aware p{font-size:15.5px;line-height:1.72}
+.aware p{font-size:15.5px;line-height:1.72;text-align:justify;text-justify:inter-word}
 .feedback{background:rgba(30,25,70,.75);border:1px solid rgba(255,215,0,.5);border-radius:22px;padding:24px 16px;margin-bottom:26px}
 .feedback h2{font-family:'Playfair Display',serif;font-size:25px;color:#ffd700;margin-bottom:6px}
 .feedback p{font-size:15px;color:#ffe9a8;margin-bottom:16px}
@@ -93,6 +93,7 @@ body.show-main #musicBtn{opacity:1}
   #main{max-width:980px;padding:70px 24px 44px}
   h1.title{font-size:68px}
   #bigTitle{font-size:96px}
+  #titleSub{font-size:19px;letter-spacing:5px}
   .big2027{font-size:230px}
   .cards{flex-direction:row}
   .card{flex:1}
@@ -134,7 +135,7 @@ body.show-main #musicBtn{opacity:1}
 
 <div id="titleIntro">
   <div id="bigTitle"></div>
-  <div id="titleSub">✨ A WISH FROM NAKUL ✨</div>
+  <div id="titleSub">✨ GREETINGS FROM NAKUL GUPTA ✨</div>
 </div>
 
 <main id="main">
