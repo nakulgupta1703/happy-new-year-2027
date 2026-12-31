@@ -15,6 +15,12 @@ body.show-main:before{opacity:1}
 #fw{position:fixed;inset:0;z-index:0;pointer-events:none}
 .screen{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;transition:opacity 1s ease,transform 1s ease}
 .hidden{opacity:0;pointer-events:none;transform:scale(1.05)}
+.start{background:radial-gradient(circle at center,#1d0538,#000 75%);cursor:pointer}
+.start .icon{font-size:96px;animation:bounce .7s infinite alternate;filter:drop-shadow(0 0 30px rgba(255,215,0,.8))}
+.start h1{font-size:clamp(30px,9vw,56px);color:#ffd700;text-shadow:0 0 30px rgba(255,180,0,.8);line-height:1.3;margin-top:10px}
+.start p{font-size:18px;margin-top:12px;color:#ffe9a8}
+#tapHint{margin-top:34px;font-size:20px;font-weight:700;color:#231300;background:linear-gradient(90deg,#ffe27a,#ff9d00);padding:15px 40px;border-radius:50px;box-shadow:0 0 35px rgba(255,170,0,.8);animation:pulse 1s infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
 .warn{background:#000}
 .warn .icon{font-size:84px;animation:blink .65s infinite alternate;filter:drop-shadow(0 0 25px red)}
 @keyframes blink{from{transform:scale(1)}to{transform:scale(1.16) rotate(-3deg)}}
@@ -24,8 +30,6 @@ body.show-main:before{opacity:1}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff2222,#ff8800)}
 .bar.go i{animation:load 2.8s linear forwards}
 @keyframes load{to{width:100%}}
-#tapHint{margin-top:30px;font-size:20px;font-weight:700;color:#fff;background:#ff2222;padding:14px 34px;border-radius:50px;box-shadow:0 0 30px rgba(255,0,0,.8);animation:pulse 1s infinite alternate;cursor:pointer}
-@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
 .glitch{animation:shake .14s infinite}
 @keyframes shake{0%{transform:translate(3px,-2px)}50%{transform:translate(-3px,2px)}100%{transform:translate(2px,3px)}}
 .kid{background:#000}
@@ -102,19 +106,25 @@ body.show-main #musicBtn{opacity:1}
 <button id="musicBtn">🔊</button>
 <div class="lights"><span>🔴</span><span>🟡</span><span>🟢</span><span>🔵</span><span>🟣</span><span>🟠</span><span>🔴</span><span>🟡</span><span>🟢</span><span>🔵</span></div>
 
-<div class="screen warn" id="s1">
+<div class="screen start" id="s0">
+  <div class="icon">🎁</div>
+  <h1 id="startTitle">Someone Sent You<br>a Surprise!</h1>
+  <p>Sound on karke dekho 🔊</p>
+  <div id="tapHint">👆 Tap to Open</div>
+</div>
+
+<div class="screen warn hidden" id="s1">
   <div class="icon">⚠️</div>
   <h1>WARNING!</h1>
   <p>Suspicious link detected...</p>
   <div class="bar" id="bar1"><i></i></div>
-  <div id="tapHint">👆 Tap to Scan</div>
 </div>
 
 <div class="screen warn hidden" id="s2">
   <div class="icon">💀</div>
   <h1 class="glitch">YOU HAVE BEEN HACKED!</h1>
   <p>Your device is under attack...</p>
-  <div class="bar go"><i></i></div>
+  <div class="bar" id="bar2"><i></i></div>
 </div>
 
 <div class="screen kid hidden" id="s3">
@@ -173,7 +183,10 @@ body.show-main #musicBtn{opacity:1}
 
 <script>
 const name=new URLSearchParams(location.search).get('name');
-if(name)document.getElementById('dear').textContent='💌 Dear '+name+', this wish is for you';
+if(name){
+  document.getElementById('dear').textContent='💌 Dear '+name+', this wish is for you';
+  document.getElementById('startTitle').innerHTML=name+', Someone Sent You<br>a Surprise!';
+}
 
 const words=['Happiness 😊','Health 💪','Success 🏆','Peace 🕊️','Prosperity 💰','Love ❤️'];
 let wi=0;const rot=document.getElementById('rot');
@@ -220,7 +233,6 @@ addEventListener('click',e=>{if(started)boom(e.clientX,e.clientY)});
 
 const music=document.getElementById('music'),btn=document.getElementById('musicBtn');
 let musicAllowed=false;
-function tryMusic(){if(musicAllowed){music.muted=false;music.play().catch(()=>{})}}
 
 const bigTitle=document.getElementById('bigTitle');
 'HAPPY NEW YEAR 2027'.split('').forEach(ch=>{
@@ -229,14 +241,15 @@ const bigTitle=document.getElementById('bigTitle');
   bigTitle.appendChild(sp);
 });
 
-const s1=document.getElementById('s1'),s2=document.getElementById('s2'),s3=document.getElementById('s3'),
+const s0=document.getElementById('s0'),s1=document.getElementById('s1'),s2=document.getElementById('s2'),s3=document.getElementById('s3'),
       main=document.getElementById('main'),intro=document.getElementById('titleIntro'),
       sub=document.getElementById('titleSub'),finalTitle=document.getElementById('finalTitle');
 
 let showStarted=false;
-s1.addEventListener('click',()=>{
+s0.addEventListener('click',()=>{
   if(showStarted)return;showStarted=true;
-  document.getElementById('tapHint').style.display='none';
+  s0.classList.add('hidden');
+  s1.classList.remove('hidden');
   document.getElementById('bar1').classList.add('go');
   music.muted=true;
   music.play().catch(()=>{});
@@ -244,7 +257,10 @@ s1.addEventListener('click',()=>{
 });
 
 function startShow(){
-  setTimeout(()=>{s1.classList.add('hidden');s2.classList.remove('hidden')},3000);
+  setTimeout(()=>{
+    s1.classList.add('hidden');s2.classList.remove('hidden');
+    document.getElementById('bar2').classList.add('go');
+  },3000);
 
   setTimeout(()=>{
     s2.classList.add('hidden');s3.classList.remove('hidden');
